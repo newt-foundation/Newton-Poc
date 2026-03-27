@@ -1,0 +1,5 @@
+package newton:provider@0.1.0;
+
+world newton-provider {
+    export run: func(input: string) -> result<string, string>;
+}

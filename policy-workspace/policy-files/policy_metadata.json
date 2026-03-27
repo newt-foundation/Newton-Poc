@@ -1,0 +1,6 @@
+{
+  "name": "CryptoCo KYC Policy",
+  "description": "Enforces KYC/AML compliance before accepting crypto casino deposits",
+  "version": "1.0.0",
+  "entrypoint": "cryptoco_kyc.allow"
+}

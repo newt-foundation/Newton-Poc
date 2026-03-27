@@ -1,0 +1,9 @@
+{
+  "wasmCid": "bafybeicxofxf32haqkpapvmpg7rzmvkkeykcvaqobzzj4hzpmkv4va3ism",
+  "policyCid": "bafkreib5zyqy4i5bnzqkrq5rtrqo6q7bpszurcn5gybsovswmiwazvkwnq",
+  "schemaCid": "bafkreicrnrih23iwmz5ai4gorg45tp4fkapmbglqvy35sgu4kogb6xmyhy",
+  "attester": "0x4883282094755C01cd0d15dFE74753c9E189d194",
+  "entrypoint": "cryptoco_kyc.allow",
+  "policyMetadataCid": "bafkreicrhz6ys2p3zekcjal4orzroxksl5ill2d3hvzfg2mgxygnn7kjv4",
+  "policyDataMetadataCid": "bafkreiarkwfeymestojnime6h2qkelqd76z454tcigtfush2nvjf5expxy"
+}

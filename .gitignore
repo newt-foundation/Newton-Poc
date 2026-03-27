@@ -1,0 +1,24 @@
+# Environment files
+.env
+.env.*
+!.env.example
+
+# macOS
+.DS_Store
+
+# Node
+node_modules/
+frontend/node_modules/
+policy-workspace/node_modules/
+
+# Next.js
+frontend/.next/
+
+# Build artifacts
+policy-workspace/policy.wasm
+policy-workspace/policy-files/policy.wasm
+
+# Foundry
+contracts/out/
+contracts/cache/
+contracts/broadcast/

@@ -1,0 +1,14 @@
+{
+  "name": "cryptoco-policy",
+  "version": "1.0.0",
+  "description": "Newton policy oracle for CryptoCo KYC demo",
+  "type": "module",
+  "scripts": {
+    "build": "npx jco componentize policy.js -w newton-provider.wit -o policy.wasm --enable http",
+    "copy": "mkdir -p policy-files && cp policy.wasm policy.rego params_schema.json policy_data_metadata.json policy_metadata.json policy-files/"
+  },
+  "devDependencies": {
+    "@bytecodealliance/componentize-js": "^0.18.5",
+    "@bytecodealliance/jco": "^1.17.2"
+  }
+}
