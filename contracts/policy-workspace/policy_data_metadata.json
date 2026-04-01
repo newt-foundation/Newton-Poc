@@ -1,0 +1,7 @@
+{
+  "name": "TRM Sanctions Oracle",
+  "version": "0.0.1",
+  "author": "Royal Flush Casino",
+  "link": "",
+  "description": "Screens a wallet address against TRM Labs sanctions and high-risk entity lists"
+}

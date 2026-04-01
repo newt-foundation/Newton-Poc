@@ -1,45 +1,67 @@
 "use client";
 
-import { useState, useRef } from "react";
+import { useState } from "react";
 import { useRouter } from "next/navigation";
+import {
+  signInWithEmailAndPassword,
+  createUserWithEmailAndPassword,
+} from "firebase/auth";
+import { doc, getDoc } from "firebase/firestore";
+import { auth, db } from "@/lib/firebase";
 
-type Stage = "email" | "otp";
+type Mode = "signin" | "signup";
 
 export default function LoginPage() {
-  const [stage, setStage] = useState<Stage>("email");
+  const [mode, setMode] = useState<Mode>("signin");
   const [email, setEmail] = useState("");
-  const [otp, setOtp] = useState(["", "", "", "", "", ""]);
-  const inputRefs = useRef<(HTMLInputElement | null)[]>([]);
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState<string | null>(null);
+  const [loading, setLoading] = useState(false);
   const router = useRouter();
 
-  function handleSendOtp() {
-    if (!email.trim()) return;
-    setStage("otp");
-    setTimeout(() => inputRefs.current[0]?.focus(), 50);
-  }
+  async function handleSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    setError(null);
+    setLoading(true);
 
-  function handleOtpChange(index: number, value: string) {
-    if (!/^\d*$/.test(value)) return;
-    const next = [...otp];
-    next[index] = value.slice(-1);
-    setOtp(next);
-    if (value && index < 5) {
-      inputRefs.current[index + 1]?.focus();
+    try {
+      if (mode === "signin") {
+        await signInWithEmailAndPassword(auth, email, password);
+      } else {
+        if (password.length < 6) {
+          setError("Password must be at least 6 characters.");
+          setLoading(false);
+          return;
+        }
+        const allowedDoc = await getDoc(doc(db, "allowed_users", email.toLowerCase()));
+        if (!allowedDoc.exists()) {
+          setError("This email is not authorized to create an account.");
+          setLoading(false);
+          return;
+        }
+        await createUserWithEmailAndPassword(auth, email, password);
+      }
+      router.push("/operator");
+    } catch (err: unknown) {
+      const code = (err as { code?: string }).code;
+      console.error("Auth error:", code, err);
+      if (code === "auth/user-not-found" || code === "auth/wrong-password" || code === "auth/invalid-credential") {
+        setError("Invalid email or password.");
+      } else if (code === "auth/email-already-in-use") {
+        setError("An account with this email already exists.");
+      } else if (code === "auth/weak-password") {
+        setError("Password must be at least 6 characters.");
+      } else if (code === "auth/invalid-email") {
+        setError("Please enter a valid email address.");
+      } else if (code === "permission-denied") {
+        setError("Access check failed. Please contact support.");
+      } else {
+        setError(`Something went wrong. Please try again.`);
+      }
+    } finally {
+      setLoading(false);
     }
   }
-
-  function handleOtpKeyDown(index: number, e: React.KeyboardEvent) {
-    if (e.key === "Backspace" && !otp[index] && index > 0) {
-      inputRefs.current[index - 1]?.focus();
-    }
-  }
-
-  function handleVerify() {
-    sessionStorage.setItem("email", email.trim());
-    router.push("/operator");
-  }
-
-  const otpFilled = otp.every((d) => d !== "");
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-gray-950">
@@ -48,88 +70,86 @@ export default function LoginPage() {
           <h1 className="text-3xl font-bold text-white tracking-tight">
             Royal Flush Casino
           </h1>
-          <p className="mt-2 text-gray-400 text-sm">
-            Powered by CryptoCo
-          </p>
+          <p className="mt-2 text-gray-400 text-sm">Powered by CryptoCo</p>
         </div>
 
-        {stage === "email" && (
-          <div className="space-y-4">
-            <div>
-              <label
-                htmlFor="email"
-                className="block text-sm font-medium text-gray-300 mb-1.5"
-              >
-                Email address
-              </label>
-              <input
-                id="email"
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                onKeyDown={(e) => e.key === "Enter" && handleSendOtp()}
-                placeholder="you@example.com"
-                className="w-full px-4 py-3 rounded-lg bg-gray-800 border border-gray-700 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
-              />
-            </div>
-
-            <button
-              onClick={handleSendOtp}
-              disabled={!email.trim()}
-              className="w-full py-3 px-4 bg-indigo-600 hover:bg-indigo-500 disabled:bg-gray-700 disabled:cursor-not-allowed text-white font-semibold rounded-lg transition-colors"
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <div>
+            <label
+              htmlFor="email"
+              className="block text-sm font-medium text-gray-300 mb-1.5"
             >
-              Send Code
-            </button>
+              Email address
+            </label>
+            <input
+              id="email"
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="you@example.com"
+              required
+              className="w-full px-4 py-3 rounded-lg bg-gray-800 border border-gray-700 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+            />
           </div>
-        )}
 
-        {stage === "otp" && (
-          <div className="space-y-6">
-            <div className="text-center">
-              <p className="text-gray-300 text-sm">
-                We sent a 6-digit code to
-              </p>
-              <p className="text-white font-medium mt-0.5">{email}</p>
+          <div>
+            <label
+              htmlFor="password"
+              className="block text-sm font-medium text-gray-300 mb-1.5"
+            >
+              Password
+            </label>
+            <input
+              id="password"
+              type="password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              placeholder="••••••••"
+              required
+              className="w-full px-4 py-3 rounded-lg bg-gray-800 border border-gray-700 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+            />
+          </div>
+
+          {error && (
+            <p className="text-red-400 text-sm px-1">{error}</p>
+          )}
+
+          <button
+            type="submit"
+            disabled={loading || !email.trim() || !password.trim()}
+            className="w-full py-3 px-4 bg-indigo-600 hover:bg-indigo-500 disabled:bg-gray-700 disabled:cursor-not-allowed text-white font-semibold rounded-lg transition-colors"
+          >
+            {loading
+              ? "Please wait..."
+              : mode === "signin"
+              ? "Sign In"
+              : "Create Account"}
+          </button>
+        </form>
+
+        <p className="mt-6 text-center text-sm text-gray-500">
+          {mode === "signin" ? (
+            <>
+              Don't have an account?{" "}
               <button
-                onClick={() => { setStage("email"); setOtp(["","","","","",""]); }}
-                className="mt-1 text-xs text-indigo-400 hover:text-indigo-300"
+                onClick={() => { setMode("signup"); setError(null); }}
+                className="text-indigo-400 hover:text-indigo-300"
               >
-                Change email
+                Sign up
               </button>
-            </div>
-
-            <div className="flex justify-center gap-2">
-              {otp.map((digit, i) => (
-                <input
-                  key={i}
-                  ref={(el) => { inputRefs.current[i] = el; }}
-                  type="text"
-                  inputMode="numeric"
-                  maxLength={1}
-                  value={digit}
-                  onChange={(e) => handleOtpChange(i, e.target.value)}
-                  onKeyDown={(e) => handleOtpKeyDown(i, e)}
-                  className="w-11 h-14 text-center text-xl font-bold bg-gray-800 border border-gray-700 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
-                />
-              ))}
-            </div>
-
-            <button
-              onClick={handleVerify}
-              disabled={!otpFilled}
-              className="w-full py-3 px-4 bg-indigo-600 hover:bg-indigo-500 disabled:bg-gray-700 disabled:cursor-not-allowed text-white font-semibold rounded-lg transition-colors"
-            >
-              Verify & Continue
-            </button>
-
-            <p className="text-center text-xs text-gray-500">
-              Didn&apos;t receive it?{" "}
-              <button className="text-indigo-400 hover:text-indigo-300">
-                Resend code
+            </>
+          ) : (
+            <>
+              Already have an account?{" "}
+              <button
+                onClick={() => { setMode("signin"); setError(null); }}
+                className="text-indigo-400 hover:text-indigo-300"
+              >
+                Sign in
               </button>
-            </p>
-          </div>
-        )}
+            </>
+          )}
+        </p>
       </div>
     </div>
   );
