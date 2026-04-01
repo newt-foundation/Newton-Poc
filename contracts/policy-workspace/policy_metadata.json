@@ -1,0 +1,7 @@
+{
+  "name": "TRM Sanctions Check Policy",
+  "version": "0.0.1",
+  "author": "Royal Flush Casino",
+  "link": "",
+  "description": "Blocks deposits from wallets flagged by TRM Labs for sanctions or high-risk activity"
+}

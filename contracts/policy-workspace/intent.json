@@ -1,0 +1,9 @@
+{
+  "from": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+  "to": "0xfc3135491264dcf63095e424eb9eba8130883419",
+  "value": "0x0",
+  "data": "0x",
+  "chain_id": 11155111,
+  "function": { "name": "depositUSDC" },
+  "decoded_function_arguments": []
+}

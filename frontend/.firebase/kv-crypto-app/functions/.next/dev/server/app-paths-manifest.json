@@ -1,0 +1,6 @@
+{
+  "/api/receipt/route": "app/api/receipt/route.js",
+  "/deposit/page": "app/deposit/page.js",
+  "/operator/page": "app/operator/page.js",
+  "/page": "app/page.js"
+}

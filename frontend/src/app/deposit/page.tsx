@@ -2,23 +2,30 @@
 
 import { useState, useEffect, useCallback } from "react";
 import { useRouter } from "next/navigation";
-import { encodeFunctionData, parseEther, type Address } from "viem";
-import { sepolia } from "viem/chains";
+import { encodeFunctionData, parseEther, parseUnits, type Address } from "viem";
 import { newtonWalletClientActions } from "@magicnewton/newton-protocol-sdk";
 import { CASINO_DEPOSIT_ADDRESS } from "@/const/config";
 import { CASINO_DEPOSIT_ABI } from "@/lib/contracts";
 import { QRCodeSVG } from "qrcode.react";
+import { doc, getDoc, setDoc } from "firebase/firestore";
+import { db } from "@/lib/firebase";
+import { useAuth } from "@/lib/auth-context";
+import { AuthGuard } from "@/lib/auth-guard";
 
 type Step = "connect" | "evaluate" | "deposit" | "success";
 type KycStatus = "idle" | "checking" | "approved" | "rejected";
 type TxStatus = "idle" | "confirming" | "confirmed" | "failed";
+type Currency = "usdc" | "eth";
 
 const CASINO_NAME = "Royal Flush Casino";
 
-export default function DepositPage() {
+const USDC_ADDRESS = (process.env.NEXT_PUBLIC_USDC_ADDRESS ?? "0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238") as Address;
+
+function DepositFlow() {
   const router = useRouter();
-  const [userId, setUserId] = useState<string>("");
+  const { user } = useAuth();
   const [step, setStep] = useState<Step>("connect");
+  const [currency, setCurrency] = useState<Currency>("usdc");
   const [address, setAddress] = useState<Address | null>(null);
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const [walletClient, setWalletClient] = useState<any>(null);
@@ -36,21 +43,18 @@ export default function DepositPage() {
   const [txHash, setTxHash] = useState<string | null>(null);
   const [txStatus, setTxStatus] = useState<TxStatus>("idle");
   const [depositError, setDepositError] = useState<string | null>(null);
+  const [depositing, setDepositing] = useState(false);
   const [chipsBalance, setChipsBalance] = useState<number | null>(null);
   const [wcUri, setWcUri] = useState<string | null>(null);
-  // ETH amount derived from chips count and live price (1 chip = $1)
-  const amount = ethPrice && chips > 0
-    ? (chips / ethPrice).toFixed(6)
-    : null;
+
+  // USDC is 1:1 with chips ($1 each), ETH uses live price
+  const usdcAmount = chips > 0 ? chips.toFixed(2) : null;
+  const ethAmount = ethPrice && chips > 0 ? (chips / ethPrice).toFixed(6) : null;
+  const amount = currency === "usdc" ? usdcAmount : ethAmount;
 
   const taskId = attestation
     ? (attestation.task as Record<string, unknown>)?.taskId as string | undefined
     : null;
-
-  useEffect(() => {
-    const stored = sessionStorage.getItem("activeUserId");
-    if (stored) setUserId(stored);
-  }, []);
 
   useEffect(() => {
     fetch("https://api.coingecko.com/api/v3/simple/price?ids=ethereum&vs_currencies=usd")
@@ -146,8 +150,9 @@ export default function DepositPage() {
     setAttestation(null);
 
     try {
-      const amountWei = parseEther(amount as string);
-      const amountHex = ("0x" + amountWei.toString(16)) as `0x${string}`;
+      const amountHex = currency === "usdc"
+        ? ("0x" + parseUnits(amount as string, 6).toString(16)) as `0x${string}`
+        : ("0x" + parseEther(amount as string).toString(16)) as `0x${string}`;
       const wasmArgs = ("0x" + Buffer.from(address).toString("hex")) as `0x${string}`;
 
       const { result } = await newtonClient.evaluateIntentDirect({
@@ -181,67 +186,207 @@ export default function DepositPage() {
         err instanceof Error ? err.message : "Evaluation failed. Try again."
       );
     }
-  }, [address, amount, newtonClient]);
+  }, [address, amount, currency, newtonClient]);
 
   async function handleDeposit() {
-    if (!walletClient || !address || !attestation || !amount) return;
+    if (!walletClient || !address || !amount) return;
+    if (currency === "eth" && !attestation) return;
+    if (depositing) return;
+    setDepositing(true);
     setDepositError(null);
 
     try {
-      // Ensure wallet is on Sepolia before sending
       try {
         await walletClient.switchChain({ id: 11155111 });
       } catch {
         // Already on correct chain or wallet doesn't support switchChain
       }
 
-      const amountWei = parseEther(amount as string);
+      let hash: string;
 
-      // Normalize task/taskResponse: the Newton SDK may not include
-      // initializationTimestamp in taskResponse (added in the latest struct
-      // version), so fall back to the value from task (same field, same value).
-      const taskObj = attestation.task as Record<string, unknown>;
-      const taskTs = taskObj?.initializationTimestamp != null
-        ? BigInt(taskObj.initializationTimestamp as string | number)
-        : 0n;
+      if (currency === "usdc") {
+        if (!attestation) return;
+        const usdcAmountUnits = parseUnits(amount, 6);
 
-      const normalizeTimestamp = (obj: unknown, fallback: bigint): unknown => {
-        if (!obj || typeof obj !== "object") return obj;
-        const o = obj as Record<string, unknown>;
-        return {
-          ...o,
-          initializationTimestamp: o.initializationTimestamp != null
-            ? BigInt(o.initializationTimestamp as string | number)
-            : fallback,
+        const normalizeIntent = (intent: Record<string, unknown>) => ({
+          ...intent,
+          value: BigInt((intent.value as string | number | bigint) ?? 0),
+          chainId: BigInt((intent.chainId as string | number | bigint) ?? 0),
+        });
+
+        const normalizeTask = (t: Record<string, unknown>) => ({
+          ...t,
+          taskCreatedBlock: Number(t.taskCreatedBlock ?? 0),
+          quorumThresholdPercentage: Number(t.quorumThresholdPercentage ?? 0),
+          initializationTimestamp: BigInt((t.initializationTimestamp as string | number | bigint) ?? 0),
+          intent: normalizeIntent(t.intent as Record<string, unknown>),
+        });
+
+        const normalizePolicyData = (pd: Record<string, unknown>) => ({
+          ...pd,
+          expireBlock: Number(pd.expireBlock ?? 0),
+        });
+
+        const normalizePolicyTaskData = (ptd: Record<string, unknown>) => ({
+          ...ptd,
+          policyData: ((ptd.policyData as Record<string, unknown>[]) ?? []).map(normalizePolicyData),
+        });
+
+        const normalizePolicyConfig = (pc: Record<string, unknown>) => ({
+          ...pc,
+          expireAfter: Number(pc.expireAfter ?? 0),
+        });
+
+        const normalizeTaskResponse = (tr: Record<string, unknown>, taskInitTs?: bigint) => {
+          const trTs = BigInt((tr.initializationTimestamp as string | number | bigint) ?? 0);
+          return {
+            ...tr,
+            initializationTimestamp: trTs !== 0n ? trTs : (taskInitTs ?? 0n),
+            intent: normalizeIntent(tr.intent as Record<string, unknown>),
+            policyTaskData: normalizePolicyTaskData(tr.policyTaskData as Record<string, unknown>),
+            policyConfig: normalizePolicyConfig(tr.policyConfig as Record<string, unknown>),
+          };
         };
-      };
 
-      const calldata = encodeFunctionData({
-        abi: CASINO_DEPOSIT_ABI,
-        functionName: "deposit",
-        args: [
-          normalizeTimestamp(attestation.task, 0n) as Parameters<
-            typeof encodeFunctionData
-          >[0]["args"] extends [infer T, ...unknown[]] ? T : never,
-          normalizeTimestamp(attestation.taskResponse, taskTs) as Parameters<
-            typeof encodeFunctionData
-          >[0]["args"] extends [unknown, infer T, ...unknown[]] ? T : never,
-          attestation.blsSignature,
-        ],
-      });
+        const normalizedTask = normalizeTask(attestation.task as Record<string, unknown>);
+        const normalizedTaskResponse = normalizeTaskResponse(
+          attestation.taskResponse as Record<string, unknown>,
+          normalizedTask.initializationTimestamp,
+        );
 
-      const hash = await walletClient.sendTransaction({
-        account: address,
-        to: CASINO_DEPOSIT_ADDRESS,
-        data: calldata,
-        value: amountWei,
-        gas: 1000000n,
-      });
+        console.log("depositUSDC task:", JSON.stringify(normalizedTask, (_, v) => typeof v === "bigint" ? v.toString() : v, 2));
+        console.log("depositUSDC taskResponse:", JSON.stringify(normalizedTaskResponse, (_, v) => typeof v === "bigint" ? v.toString() : v, 2));
+
+        // Step 1: approve the contract to pull USDC
+        const approveCalldata = encodeFunctionData({
+          abi: [
+            {
+              name: "approve",
+              type: "function",
+              stateMutability: "nonpayable",
+              inputs: [
+                { name: "spender", type: "address" },
+                { name: "amount", type: "uint256" },
+              ],
+              outputs: [{ name: "", type: "bool" }],
+            },
+          ] as const,
+          functionName: "approve",
+          args: [CASINO_DEPOSIT_ADDRESS, usdcAmountUnits],
+        });
+
+        const approveHash = await walletClient.sendTransaction({
+          account: address,
+          to: USDC_ADDRESS,
+          data: approveCalldata,
+          value: 0n,
+        });
+
+        let approvalReceipt = null;
+        for (let attempt = 0; attempt < 30; attempt++) {
+          try {
+            const r = await fetch(`/api/receipt?hash=${approveHash}`);
+            const data = await r.json();
+            if (data.receipt) { approvalReceipt = data.receipt; break; }
+          } catch { /* keep polling */ }
+          await new Promise((r) => setTimeout(r, 4000));
+        }
+        if (!approvalReceipt) throw new Error("USDC approval not confirmed — please try again.");
+
+        // Step 2: call depositUSDC on the contract
+        const depositCalldata = encodeFunctionData({
+          abi: CASINO_DEPOSIT_ABI,
+          functionName: "depositUSDC",
+          args: [
+            usdcAmountUnits,
+            // eslint-disable-next-line @typescript-eslint/no-explicit-any
+            normalizedTask as any,
+            // eslint-disable-next-line @typescript-eslint/no-explicit-any
+            normalizedTaskResponse as any,
+            attestation.blsSignature,
+          ],
+        });
+
+        hash = await walletClient.sendTransaction({
+          account: address,
+          to: CASINO_DEPOSIT_ADDRESS,
+          data: depositCalldata,
+          value: 0n,
+          gas: 500000n,
+        });
+      } else {
+        const amountWei = parseEther(amount as string);
+
+        const normalizeIntent = (intent: Record<string, unknown>) => ({
+          ...intent,
+          value: BigInt((intent.value as string | number | bigint) ?? 0),
+          chainId: BigInt((intent.chainId as string | number | bigint) ?? 0),
+        });
+
+        const normalizeTask = (t: Record<string, unknown>) => ({
+          ...t,
+          taskCreatedBlock: Number(t.taskCreatedBlock ?? 0),
+          quorumThresholdPercentage: Number(t.quorumThresholdPercentage ?? 0),
+          initializationTimestamp: BigInt((t.initializationTimestamp as string | number | bigint) ?? 0),
+          intent: normalizeIntent(t.intent as Record<string, unknown>),
+        });
+
+        const normalizePolicyData = (pd: Record<string, unknown>) => ({
+          ...pd,
+          expireBlock: Number(pd.expireBlock ?? 0),
+        });
+
+        const normalizePolicyTaskData = (ptd: Record<string, unknown>) => ({
+          ...ptd,
+          policyData: ((ptd.policyData as Record<string, unknown>[]) ?? []).map(normalizePolicyData),
+        });
+
+        const normalizePolicyConfig = (pc: Record<string, unknown>) => ({
+          ...pc,
+          expireAfter: Number(pc.expireAfter ?? 0),
+        });
+
+        const normalizeTaskResponse = (tr: Record<string, unknown>, taskInitTs?: bigint) => {
+          const trTs = BigInt((tr.initializationTimestamp as string | number | bigint) ?? 0);
+          return {
+            ...tr,
+            initializationTimestamp: trTs !== 0n ? trTs : (taskInitTs ?? 0n),
+            intent: normalizeIntent(tr.intent as Record<string, unknown>),
+            policyTaskData: normalizePolicyTaskData(tr.policyTaskData as Record<string, unknown>),
+            policyConfig: normalizePolicyConfig(tr.policyConfig as Record<string, unknown>),
+          };
+        };
+
+        const normalizedTask = normalizeTask(attestation!.task as Record<string, unknown>);
+        const normalizedTaskResponse = normalizeTaskResponse(
+          attestation!.taskResponse as Record<string, unknown>,
+          normalizedTask.initializationTimestamp,
+        );
+
+        const calldata = encodeFunctionData({
+          abi: CASINO_DEPOSIT_ABI,
+          functionName: "deposit",
+          args: [
+            // eslint-disable-next-line @typescript-eslint/no-explicit-any
+            normalizedTask as any,
+            // eslint-disable-next-line @typescript-eslint/no-explicit-any
+            normalizedTaskResponse as any,
+            attestation!.blsSignature,
+          ],
+        });
+
+        hash = await walletClient.sendTransaction({
+          account: address,
+          to: CASINO_DEPOSIT_ADDRESS,
+          data: calldata,
+          value: amountWei,
+          gas: 500000n,
+        });
+      }
 
       setTxHash(hash);
       setTxStatus("confirming");
 
-      // Poll via server-side API (uses reliable server Alchemy key, avoids browser RPC issues)
       let receipt = null;
       for (let attempt = 0; attempt < 60; attempt++) {
         try {
@@ -256,6 +401,12 @@ export default function DepositPage() {
       if (!receipt) throw new Error("Transaction not confirmed after 5 minutes");
 
       if (receipt.status === "0x1" || receipt.status === "success") {
+        if (user) {
+          const playerRef = doc(db, "players", user.uid);
+          const snap = await getDoc(playerRef);
+          const current = snap.exists() ? (snap.data().chips ?? 0) : 0;
+          await setDoc(playerRef, { chips: current + chips, email: user.email }, { merge: true });
+        }
         setChipsBalance(chips);
         setTxStatus("confirmed");
         setStep("success");
@@ -265,6 +416,7 @@ export default function DepositPage() {
       }
     } catch (err: unknown) {
       setTxStatus("idle");
+      setDepositing(false);
       setDepositError(
         err instanceof Error ? err.message : "Transaction failed."
       );
@@ -283,11 +435,11 @@ export default function DepositPage() {
           </div>
         </div>
         <div className="flex items-center gap-4">
-          {userId && (
+          {user && (
             <div className="text-right">
               <p className="text-gray-400 text-xs">Player</p>
-              <p className="text-white font-mono font-semibold text-sm">
-                {userId}
+              <p className="text-white font-semibold text-sm">
+                {user.email}
               </p>
             </div>
           )}
@@ -374,6 +526,27 @@ export default function DepositPage() {
                 done={kycStatus === "approved"}
               >
                 <div className="mt-4 space-y-3">
+                  {/* Currency toggle */}
+                  <div>
+                    <label className="block text-sm text-gray-400 mb-1">Payment currency</label>
+                    <div className="flex rounded-lg overflow-hidden border border-gray-700">
+                      <button
+                        onClick={() => { setCurrency("usdc"); setKycStatus("idle"); setAttestation(null); }}
+                        disabled={kycStatus === "approved"}
+                        className={`flex-1 py-2 text-sm font-semibold transition-colors disabled:opacity-50 ${currency === "usdc" ? "bg-indigo-600 text-white" : "bg-gray-800 text-gray-400 hover:text-white"}`}
+                      >
+                        USDC
+                      </button>
+                      <button
+                        onClick={() => { setCurrency("eth"); setKycStatus("idle"); setAttestation(null); }}
+                        disabled={kycStatus === "approved"}
+                        className={`flex-1 py-2 text-sm font-semibold transition-colors disabled:opacity-50 ${currency === "eth" ? "bg-indigo-600 text-white" : "bg-gray-800 text-gray-400 hover:text-white"}`}
+                      >
+                        ETH
+                      </button>
+                    </div>
+                  </div>
+
                   <div>
                     <label className="block text-sm text-gray-400 mb-1">
                       Chips to buy
@@ -391,9 +564,11 @@ export default function DepositPage() {
                       />
                     </div>
                     <p className="mt-1.5 text-xs text-gray-500">
-                      {ethPrice
-                        ? <>= <span className="text-gray-300">{amount} ETH</span> at ${ethPrice.toLocaleString()}/ETH</>
-                        : "Fetching ETH price…"}
+                      {currency === "usdc"
+                        ? <>=&nbsp;<span className="text-gray-300">{usdcAmount} USDC</span> (1 chip = $1)</>
+                        : ethPrice
+                          ? <>=&nbsp;<span className="text-gray-300">{ethAmount} ETH</span> at ${ethPrice.toLocaleString()}/ETH</>
+                          : "Fetching ETH price…"}
                     </p>
                   </div>
 
@@ -481,18 +656,27 @@ export default function DepositPage() {
                     <div className="py-3 px-4 bg-gray-800 rounded-lg text-sm text-gray-300">
                       Deposit{" "}
                       <span className="text-white font-semibold">
-                        {amount} ETH
+                        {currency === "usdc" ? `${usdcAmount} USDC` : `${ethAmount} ETH`}
                       </span>{" "}
                       → Casino treasury
                     </div>
 
-                    {txStatus === "idle" && (
+                    {txStatus === "idle" && !depositing && (
                       <button
                         onClick={handleDeposit}
                         className="w-full py-3 bg-green-600 hover:bg-green-500 text-white font-bold rounded-lg transition-colors"
                       >
                         Deposit Now
                       </button>
+                    )}
+
+                    {depositing && txStatus === "idle" && (
+                      <div className="flex items-center gap-3 py-3 px-4 bg-gray-800 rounded-lg">
+                        <Spinner />
+                        <span className="text-gray-300 text-sm">
+                          Approving USDC...
+                        </span>
+                      </div>
                     )}
 
                     {txStatus === "confirming" && (
@@ -535,7 +719,7 @@ export default function DepositPage() {
                           </a>
                         )}
                         <button
-                          onClick={() => { setTxStatus("idle"); setDepositError(null); setTxHash(null); }}
+                          onClick={() => { setTxStatus("idle"); setDepositing(false); setDepositError(null); setTxHash(null); }}
                           className="text-xs text-gray-400 hover:text-white underline"
                         >
                           Try again
@@ -557,10 +741,12 @@ export default function DepositPage() {
                         +{chipsBalance?.toLocaleString()} chips added!
                       </p>
                       <p className="text-yellow-400 font-semibold mt-1">
-                        {userId}: {chipsBalance?.toLocaleString()} chips balance
+                        {user?.email}: {chipsBalance?.toLocaleString()} chips balance
                       </p>
                       <p className="text-gray-400 text-xs mt-1">
-                        Verified by Newton Protocol + Chainalysis
+                        {currency === "usdc"
+                          ? "Paid with USDC"
+                          : "Verified by Newton Protocol + Chainalysis"}
                       </p>
                     </div>
                     {txHash && (
@@ -638,5 +824,13 @@ function StepCard({
 function Spinner() {
   return (
     <div className="w-5 h-5 border-2 border-gray-600 border-t-indigo-400 rounded-full animate-spin" />
+  );
+}
+
+export default function DepositPage() {
+  return (
+    <AuthGuard>
+      <DepositFlow />
+    </AuthGuard>
   );
 }

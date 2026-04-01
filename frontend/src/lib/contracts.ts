@@ -90,11 +90,28 @@ export const CASINO_DEPOSIT_ABI = [
     outputs: [],
   },
   {
+    type: "function",
+    name: "depositUSDC",
+    stateMutability: "nonpayable",
+    inputs: [
+      { name: "usdcAmount", type: "uint256" },
+      { name: "task", type: "tuple", components: TASK_COMPONENTS },
+      {
+        name: "taskResponse",
+        type: "tuple",
+        components: TASK_RESPONSE_COMPONENTS,
+      },
+      { name: "signatureData", type: "bytes" },
+    ],
+    outputs: [],
+  },
+  {
     type: "event",
     name: "ChipsIssued",
     inputs: [
       { name: "player", type: "address", indexed: true },
       { name: "amount", type: "uint256", indexed: false },
+      { name: "token", type: "address", indexed: false },
     ],
   },
 ] as const;

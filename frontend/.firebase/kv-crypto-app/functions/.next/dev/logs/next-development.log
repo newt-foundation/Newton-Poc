@@ -1,0 +1,168 @@
+[00:00:00.707] Server  LOG     ✓ Ready in 527ms
+[00:00:08.208] Server  ERROR   ⨯ FirebaseError: Firebase: Error (auth/invalid-api-key).
+[00:00:08.522] Browser ERROR   uncaughtError: FirebaseError: Firebase: Error (auth/invalid-api-key).
+[00:02:16.518] Server  LOG       Reload env: .env.local
+[00:02:16.860] Server  LOG     ✓ Compiled in 277ms
+[00:02:16.971] Server  WARN    ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+[00:02:16.971] Server  WARN    ⚠ Fast Refresh had to perform a full reload when ./src/lib/firebase.ts changed. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+[00:02:16.971] Server  WARN    ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+[00:06:16.032] Server  LOG       Reload env: .env.local
+[00:06:17.219] Server  LOG       Reload env: .env.local
+[00:06:35.664] Server  LOG       Reload env: .env.local
+[01:09:34.513] Server  LOG     ○ Compiling /deposit ...
+[01:09:34.919] Browser WARN    WalletConnect Core is already initialized. This is probably a mistake and can lead to unexpected behavior. Init() was called 2 times.
+[01:09:58.919] Browser WARN    WalletConnect Core is already initialized. This is probably a mistake and can lead to unexpected behavior. Init() was called 3 times.
+[01:09:58.919] Browser WARN    WalletConnect Core is already initialized. This is probably a mistake and can lead to unexpected behavior. Init() was called 4 times.
+[01:11:00.410] Browser ERROR   {"level":50,"msg":"No matching key. proposal: 1774905867049590","time":1774905928514}
+[01:11:00.411] Browser ERROR   {"level":50,"msg":"No matching key. proposal: 1774905867049590","time":1774905928517}
+[01:11:00.411] Browser ERROR   {"level":50,"msg":"No matching key. proposal: 1774905867049590","time":1774905928517}
+[01:11:00.411] Browser ERROR   {"level":50,"msg":"onRelayMessage() -> failed to process an inbound message: AEcZxKilhalMKTm7jse1YWHMD8Axl4vh09YZKNkPWXD1M/NO6EVamGqcFqQKlqSkMlCz77o33kffjHNQ2ug0HvN3aGNFFsmaZDVnhhvBdayFcOvqe9BRHf7+Xj1JgsSP6yor+WBdb3plB0x5BkJt/jMQ+LrVrc4vQ61g4rUyqQ63yhgVtFz0o4KnSPkr6OcYCHAY2iaEeT6i8/3ZmNvARUysJeTDaRM8tjpP70IsYy8S/28aXiJbxLLglGo0Ij8E/8Q=","time":1774905928522}
+[01:11:00.411] Browser ERROR   {"level":50,"time":1774905928522}
+[01:11:00.411] Browser ERROR   {"level":50,"msg":"onRelayMessage() -> failed to process an inbound message: AEcZxKilhalMKTm7jse1YWHMD8Axl4vh09YZKNkPWXD1M/NO6EVamGqcFqQKlqSkMlCz77o33kffjHNQ2ug0HvN3aGNFFsmaZDVnhhvBdayFcOvqe9BRHf7+Xj1JgsSP6yor+WBdb3plB0x5BkJt/jMQ+LrVrc4vQ61g4rUyqQ63yhgVtFz0o4KnSPkr6OcYCHAY2iaEeT6i8/3ZmNvARUysJeTDaRM8tjpP70IsYy8S/28aXiJbxLLglGo0Ij8E/8Q=","time":1774905928523}
+[01:11:00.411] Browser ERROR   {"level":50,"time":1774905928523}
+[01:11:00.411] Browser ERROR   {"level":50,"msg":"onRelayMessage() -> failed to process an inbound message: AEcZxKilhalMKTm7jse1YWHMD8Axl4vh09YZKNkPWXD1M/NO6EVamGqcFqQKlqSkMlCz77o33kffjHNQ2ug0HvN3aGNFFsmaZDVnhhvBdayFcOvqe9BRHf7+Xj1JgsSP6yor+WBdb3plB0x5BkJt/jMQ+LrVrc4vQ61g4rUyqQ63yhgVtFz0o4KnSPkr6OcYCHAY2iaEeT6i8/3ZmNvARUysJeTDaRM8tjpP70IsYy8S/28aXiJbxLLglGo0Ij8E/8Q=","time":1774905928523}
+[01:11:00.411] Browser ERROR   {"level":50,"time":1774905928523}
+[01:11:00.527] Browser ERROR   {"level":50,"msg":"Pending session not found for topic 2692146df905110660f23ea097fdf45415056bdd756b90ed8a3366684a037460","time":1774905928638}
+[01:11:00.527] Browser ERROR   {"level":50,"msg":"Pending session not found for topic 2692146df905110660f23ea097fdf45415056bdd756b90ed8a3366684a037460","time":1774905928639}
+[01:11:00.527] Browser ERROR   {"level":50,"msg":"Pending session not found for topic 2692146df905110660f23ea097fdf45415056bdd756b90ed8a3366684a037460","time":1774905928640}
+[01:11:00.813] Browser LOG     idpUrl: https://idp.newtonproject.org
+[01:11:00.813] Browser ERROR   {"level":50,"msg":"No matching key. session: 2692146df905110660f23ea097fdf45415056bdd756b90ed8a3366684a037460","time":1774905928888}
+[01:11:00.813] Browser ERROR   {"level":50,"msg":"No matching key. session: 2692146df905110660f23ea097fdf45415056bdd756b90ed8a3366684a037460","time":1774905928889}
+[01:11:00.813] Browser ERROR   {"level":50,"msg":"No matching key. session: 2692146df905110660f23ea097fdf45415056bdd756b90ed8a3366684a037460","time":1774905928889}
+[01:11:00.813] Browser ERROR   {"level":50,"time":1774905928890}
+[01:11:00.813] Browser ERROR   {"level":50,"time":1774905928891}
+[01:11:00.813] Browser ERROR   {"level":50,"time":1774905928891}
+[01:11:00.813] Browser ERROR   unhandledRejection: Error: No matching key. session topic doesn't exist: 2692146df905110660f23ea097fdf45415056bdd756b90ed8a3366684a037460
+[01:11:00.813] Browser ERROR   unhandledRejection: Error: No matching key. session topic doesn't exist: 2692146df905110660f23ea097fdf45415056bdd756b90ed8a3366684a037460
+[01:11:00.813] Browser ERROR   unhandledRejection: Error: No matching key. session topic doesn't exist: 2692146df905110660f23ea097fdf45415056bdd756b90ed8a3366684a037460
+[01:11:00.813] Browser ERROR   unhandledRejection: Error: No matching key. session topic doesn't exist: 2692146df905110660f23ea097fdf45415056bdd756b90ed8a3366684a037460
+[01:11:00.813] Browser ERROR   unhandledRejection: Error: No matching key. session topic doesn't exist: 2692146df905110660f23ea097fdf45415056bdd756b90ed8a3366684a037460
+[01:11:00.813] Browser ERROR   unhandledRejection: Error: No matching key. session topic doesn't exist: 2692146df905110660f23ea097fdf45415056bdd756b90ed8a3366684a037460
+[01:11:01.076] Browser ERROR   unhandledRejection: Error: No matching key. session topic doesn't exist: 2692146df905110660f23ea097fdf45415056bdd756b90ed8a3366684a037460
+[01:11:01.076] Browser ERROR   unhandledRejection: Error: No matching key. session topic doesn't exist: 2692146df905110660f23ea097fdf45415056bdd756b90ed8a3366684a037460
+[01:11:01.076] Browser ERROR   unhandledRejection: Error: No matching key. session topic doesn't exist: 2692146df905110660f23ea097fdf45415056bdd756b90ed8a3366684a037460
+[01:14:44.509] Browser ERROR   {"level":50,"time":1774906144677}
+[01:14:44.509] Browser ERROR   {"level":50,"msg":"No matching key. proposal: 1774905844161955","time":1774906150321}
+[01:14:44.509] Browser ERROR   {"level":50,"msg":"No matching key. proposal: 1774905844161955","time":1774906150322}
+[01:14:44.509] Browser ERROR   {"level":50,"msg":"No matching key. proposal: 1774905844161955","time":1774906150322}
+[01:14:44.509] Browser ERROR   {"level":50,"msg":"No matching key. proposal: 1774905845191137","time":1774906150323}
+[01:14:44.509] Browser ERROR   {"level":50,"time":1774906150325}
+[03:21:38.277] Browser ERROR   {"level":50,"time":1774906189363}
+[03:21:38.279] Browser ERROR   {"level":50,"msg":"No matching key. proposal: 1774905867048551","time":1774913766379}
+[03:21:38.279] Browser ERROR   {"level":50,"msg":"No matching key. proposal: 1774905867048551","time":1774913766380}
+[03:21:38.279] Browser ERROR   {"level":50,"msg":"No matching key. proposal: 1774905867048551","time":1774913766380}
+[03:22:36.805] Browser ERROR   {"level":50,"msg":"No matching key. session: 2692146df905110660f23ea097fdf45415056bdd756b90ed8a3366684a037460","time":1774913824910}
+[03:22:36.805] Browser ERROR   {"level":50,"msg":"No matching key. session: 2692146df905110660f23ea097fdf45415056bdd756b90ed8a3366684a037460","time":1774913824914}
+[03:22:36.805] Browser ERROR   {"level":50,"msg":"No matching key. session: 2692146df905110660f23ea097fdf45415056bdd756b90ed8a3366684a037460","time":1774913824916}
+[03:22:36.805] Browser ERROR   {"level":50,"time":1774913824919}
+[03:22:36.805] Browser ERROR   {"level":50,"time":1774913824920}
+[03:22:36.805] Browser ERROR   {"level":50,"time":1774913824920}
+[03:22:36.805] Browser ERROR   unhandledRejection: Error: No matching key. session topic doesn't exist: 2692146df905110660f23ea097fdf45415056bdd756b90ed8a3366684a037460
+[03:22:36.805] Browser ERROR   unhandledRejection: Error: No matching key. session topic doesn't exist: 2692146df905110660f23ea097fdf45415056bdd756b90ed8a3366684a037460
+[03:22:36.805] Browser ERROR   unhandledRejection: Error: No matching key. session topic doesn't exist: 2692146df905110660f23ea097fdf45415056bdd756b90ed8a3366684a037460
+[03:22:37.095] Browser ERROR   {"level":50,"msg":"No matching key. session: 2692146df905110660f23ea097fdf45415056bdd756b90ed8a3366684a037460","time":1774913825208}
+[03:22:37.095] Browser ERROR   {"level":50,"msg":"No matching key. session: 2692146df905110660f23ea097fdf45415056bdd756b90ed8a3366684a037460","time":1774913825209}
+[03:22:37.095] Browser ERROR   {"level":50,"msg":"No matching key. session: 2692146df905110660f23ea097fdf45415056bdd756b90ed8a3366684a037460","time":1774913825210}
+[03:22:37.095] Browser ERROR   {"level":50,"time":1774913825212}
+[03:22:37.095] Browser ERROR   {"level":50,"time":1774913825212}
+[03:22:37.095] Browser ERROR   {"level":50,"time":1774913825212}
+[03:22:37.095] Browser ERROR   unhandledRejection: Error: No matching key. session topic doesn't exist: 2692146df905110660f23ea097fdf45415056bdd756b90ed8a3366684a037460
+[03:22:37.095] Browser ERROR   unhandledRejection: Error: No matching key. session topic doesn't exist: 2692146df905110660f23ea097fdf45415056bdd756b90ed8a3366684a037460
+[03:22:37.095] Browser ERROR   unhandledRejection: Error: No matching key. session topic doesn't exist: 2692146df905110660f23ea097fdf45415056bdd756b90ed8a3366684a037460
+[03:22:37.282] Browser ERROR   unhandledRejection: Error: No matching key. session topic doesn't exist: 2692146df905110660f23ea097fdf45415056bdd756b90ed8a3366684a037460
+[03:22:37.282] Browser ERROR   unhandledRejection: Error: No matching key. session topic doesn't exist: 2692146df905110660f23ea097fdf45415056bdd756b90ed8a3366684a037460
+[03:22:37.282] Browser ERROR   unhandledRejection: Error: No matching key. session topic doesn't exist: 2692146df905110660f23ea097fdf45415056bdd756b90ed8a3366684a037460
+[03:22:37.282] Browser ERROR   unhandledRejection: Error: No matching key. session topic doesn't exist: 2692146df905110660f23ea097fdf45415056bdd756b90ed8a3366684a037460
+[03:22:37.282] Browser ERROR   unhandledRejection: Error: No matching key. session topic doesn't exist: 2692146df905110660f23ea097fdf45415056bdd756b90ed8a3366684a037460
+[03:22:37.282] Browser ERROR   unhandledRejection: Error: No matching key. session topic doesn't exist: 2692146df905110660f23ea097fdf45415056bdd756b90ed8a3366684a037460
+[03:22:37.713] Browser ERROR   {"level":50,"msg":"onRelayMessage() -> failed to process an inbound message: AOFiLo3llfz8T7bF2USASAK0KimDPA+JpwBK/HfLGpDYZ1saN6ERPikeISwG81ZtHthjjUO7qaXTWg/3/M5La8Ox6o6xsF49+d73nDGOpu0oIw==","time":1774913825839}
+[03:22:37.713] Browser ERROR   {"level":50,"time":1774913825840}
+[03:22:37.713] Browser ERROR   {"level":50,"msg":"onRelayMessage() -> failed to process an inbound message: AOFiLo3llfz8T7bF2USASAK0KimDPA+JpwBK/HfLGpDYZ1saN6ERPikeISwG81ZtHthjjUO7qaXTWg/3/M5La8Ox6o6xsF49+d73nDGOpu0oIw==","time":1774913825840}
+[03:22:37.713] Browser ERROR   {"level":50,"time":1774913825841}
+[03:22:37.713] Browser ERROR   {"level":50,"msg":"onRelayMessage() -> failed to process an inbound message: AOFiLo3llfz8T7bF2USASAK0KimDPA+JpwBK/HfLGpDYZ1saN6ERPikeISwG81ZtHthjjUO7qaXTWg/3/M5La8Ox6o6xsF49+d73nDGOpu0oIw==","time":1774913825841}
+[03:22:37.713] Browser ERROR   {"level":50,"time":1774913825842}
+[03:22:39.056] Browser ERROR   {"level":50,"msg":"No matching key. session: 2692146df905110660f23ea097fdf45415056bdd756b90ed8a3366684a037460","time":1774913827165}
+[03:22:39.056] Browser ERROR   {"level":50,"msg":"No matching key. session: 2692146df905110660f23ea097fdf45415056bdd756b90ed8a3366684a037460","time":1774913827166}
+[03:22:39.056] Browser ERROR   {"level":50,"msg":"No matching key. session: 2692146df905110660f23ea097fdf45415056bdd756b90ed8a3366684a037460","time":1774913827167}
+[03:22:39.056] Browser ERROR   {"level":50,"time":1774913827171}
+[03:22:39.056] Browser ERROR   {"level":50,"time":1774913827172}
+[03:22:39.056] Browser ERROR   {"level":50,"time":1774913827172}
+[03:22:39.056] Browser ERROR   unhandledRejection: Error: No matching key. session topic doesn't exist: 2692146df905110660f23ea097fdf45415056bdd756b90ed8a3366684a037460
+[03:22:39.056] Browser ERROR   unhandledRejection: Error: No matching key. session topic doesn't exist: 2692146df905110660f23ea097fdf45415056bdd756b90ed8a3366684a037460
+[03:22:39.056] Browser ERROR   unhandledRejection: Error: No matching key. session topic doesn't exist: 2692146df905110660f23ea097fdf45415056bdd756b90ed8a3366684a037460
+[03:22:39.492] Browser ERROR   unhandledRejection: Error: No matching key. session topic doesn't exist: 2692146df905110660f23ea097fdf45415056bdd756b90ed8a3366684a037460
+[03:22:39.492] Browser ERROR   unhandledRejection: Error: No matching key. session topic doesn't exist: 2692146df905110660f23ea097fdf45415056bdd756b90ed8a3366684a037460
+[03:22:39.492] Browser ERROR   unhandledRejection: Error: No matching key. session topic doesn't exist: 2692146df905110660f23ea097fdf45415056bdd756b90ed8a3366684a037460
+[03:27:14.173] Browser ERROR   {"level":50,"msg":"onRelayMessage() -> failed to process an inbound message: AGfab9NBA/5N92AVkIRFWm+sTDNlzZjc8DmikDJ5kLtQbCkjv0oi4mva9S6BIwlW0U4P8zcYmlRmOmNMdzkX8Ks8woATeYzpHRz/74gDq8+HHJr8NHe7q/t5rdv5eUO+ll+a9kDT5kdPj2pOSN8TmKeDdhO2prZYzJ9kUaCdO+2aHIVF/+1+EBwKafW+RSBAmdw2aXfOSedy1LM6uDiGVQ==","time":1774914035810}
+[03:27:14.173] Browser ERROR   {"level":50,"time":1774914035810}
+[03:27:14.173] Browser ERROR   {"level":50,"msg":"onRelayMessage() -> failed to process an inbound message: AGfab9NBA/5N92AVkIRFWm+sTDNlzZjc8DmikDJ5kLtQbCkjv0oi4mva9S6BIwlW0U4P8zcYmlRmOmNMdzkX8Ks8woATeYzpHRz/74gDq8+HHJr8NHe7q/t5rdv5eUO+ll+a9kDT5kdPj2pOSN8TmKeDdhO2prZYzJ9kUaCdO+2aHIVF/+1+EBwKafW+RSBAmdw2aXfOSedy1LM6uDiGVQ==","time":1774914035810}
+[03:27:14.173] Browser ERROR   {"level":50,"time":1774914035811}
+[03:27:14.173] Browser ERROR   {"level":50,"msg":"onRelayMessage() -> failed to process an inbound message: AGfab9NBA/5N92AVkIRFWm+sTDNlzZjc8DmikDJ5kLtQbCkjv0oi4mva9S6BIwlW0U4P8zcYmlRmOmNMdzkX8Ks8woATeYzpHRz/74gDq8+HHJr8NHe7q/t5rdv5eUO+ll+a9kDT5kdPj2pOSN8TmKeDdhO2prZYzJ9kUaCdO+2aHIVF/+1+EBwKafW+RSBAmdw2aXfOSedy1LM6uDiGVQ==","time":1774914035811}
+[03:27:14.173] Browser ERROR   {"level":50,"time":1774914035811}
+[03:27:14.173] Browser ERROR   {"level":50,"msg":"MetaMask Tx Signature: User denied transaction signature.","time":1774914035812}
+[03:27:14.173] Browser ERROR   {"level":50,"msg":"onRelayMessage() -> failed to process an inbound message: APcACvd56ALL1EtKLKlI5fYqSPUH+fJ+Ip782llQ2U9wdI/m42vp2+SssmTAdq/sA2RriJef7382srmqrwMikWunzdTCNuXTyOA300HIXqBkUbptjduRx9d0QhXZQ1skzUAPe5HEKbictPZK9fscQvEjGiYCk4bzutJfiTWR+r8e0qODQDKlhGVqcH46huEXDNCXfYLjp2W4/ovTQMmQow==","time":1774914039447}
+[03:27:14.173] Browser ERROR   {"level":50,"time":1774914039447}
+[03:27:14.173] Browser ERROR   {"level":50,"msg":"onRelayMessage() -> failed to process an inbound message: APcACvd56ALL1EtKLKlI5fYqSPUH+fJ+Ip782llQ2U9wdI/m42vp2+SssmTAdq/sA2RriJef7382srmqrwMikWunzdTCNuXTyOA300HIXqBkUbptjduRx9d0QhXZQ1skzUAPe5HEKbictPZK9fscQvEjGiYCk4bzutJfiTWR+r8e0qODQDKlhGVqcH46huEXDNCXfYLjp2W4/ovTQMmQow==","time":1774914039447}
+[03:27:14.173] Browser ERROR   {"level":50,"time":1774914039447}
+[03:27:14.173] Browser ERROR   {"level":50,"msg":"onRelayMessage() -> failed to process an inbound message: APcACvd56ALL1EtKLKlI5fYqSPUH+fJ+Ip782llQ2U9wdI/m42vp2+SssmTAdq/sA2RriJef7382srmqrwMikWunzdTCNuXTyOA300HIXqBkUbptjduRx9d0QhXZQ1skzUAPe5HEKbictPZK9fscQvEjGiYCk4bzutJfiTWR+r8e0qODQDKlhGVqcH46huEXDNCXfYLjp2W4/ovTQMmQow==","time":1774914039448}
+[03:27:14.173] Browser ERROR   {"level":50,"time":1774914039448}
+[03:27:14.173] Browser ERROR   {"level":50,"msg":"MetaMask Tx Signature: User denied transaction signature.","time":1774914039449}
+[03:51:59.741] Server  LOG     ✓ Compiled in 188ms
+[06:09:23.112] Server  LOG     ✓ Compiled in 104ms
+[06:10:21.006] Browser WARN    WalletConnect Core is already initialized. This is probably a mistake and can lead to unexpected behavior. Init() was called 2 times.
+[06:10:21.006] Browser ERROR   {"context":"core/history","level":50,"msg":"Restore will override. history","time":1774923889051}
+[06:10:21.006] Browser ERROR   {"context":"core/history","level":50,"time":1774923889052}
+[06:10:21.006] Browser ERROR   {"context":"core/expirer","level":50,"msg":"Restore will override. expirer","time":1774923889073}
+[06:10:21.006] Browser ERROR   {"context":"core/expirer","level":50,"time":1774923889074}
+[06:10:21.006] Browser WARN    requiredNamespaces are deprecated and are automatically assigned to optionalNamespaces
+[06:10:21.006] Browser WARN    requiredNamespaces are deprecated and are automatically assigned to optionalNamespaces
+[06:11:10.644] Browser ERROR   {"level":50,"msg":"No matching key. proposal: 1774923889458725","time":1774923938772}
+[06:11:10.644] Browser ERROR   {"level":50,"msg":"onRelayMessage() -> failed to process an inbound message: AAiEWN4XzaMleKyo6f5BY0D8CUwF5gevROXm+kMyPwRsA+yD5mA9FjSsEt9IucvA9Knl1poKTx+zZMySFZflxIQYB8sPoHY0rmViVFKhsHUdex1fkWFR03PgpJXIwbb9sjjY24TXF4sMP+l/hi3Yi5xYdm53Kk45raWFYtbfH8cP/mOjY2hmyz7QUsofevGxnt45XNgdz6yrA/a/Quwa6alMvNIw283kVjJ9lyGM/nI3UY6fSiLI1FGpqpPOG6sWCIU=","time":1774923938773}
+[06:11:10.644] Browser ERROR   {"level":50,"time":1774923938773}
+[06:11:10.871] Browser ERROR   {"level":50,"msg":"Pending session not found for topic 1b92a1425d72c32c69234ef827e6d31c7c813bbdc7e1275819ab9e7993fa2e9a","time":1774923938982}
+[06:11:10.871] Browser ERROR   {"level":50,"msg":"No matching key. session: 1b92a1425d72c32c69234ef827e6d31c7c813bbdc7e1275819ab9e7993fa2e9a","time":1774923938995}
+[06:11:10.871] Browser ERROR   {"level":50,"time":1774923938996}
+[06:11:10.871] Browser ERROR   unhandledRejection: Error: No matching key. session topic doesn't exist: 1b92a1425d72c32c69234ef827e6d31c7c813bbdc7e1275819ab9e7993fa2e9a
+[06:11:13.554] Browser ERROR   unhandledRejection: Error: No matching key. session topic doesn't exist: 1b92a1425d72c32c69234ef827e6d31c7c813bbdc7e1275819ab9e7993fa2e9a
+[06:11:13.554] Browser ERROR   unhandledRejection: Error: No matching key. session topic doesn't exist: 1b92a1425d72c32c69234ef827e6d31c7c813bbdc7e1275819ab9e7993fa2e9a
+[06:11:30.590] Browser WARN    WalletConnect Core is already initialized. This is probably a mistake and can lead to unexpected behavior. Init() was called 2 times.
+[06:11:30.590] Browser ERROR   {"context":"core/history","level":50,"msg":"Restore will override. history","time":1774923958643}
+[06:11:30.590] Browser ERROR   {"context":"core/history","level":50,"time":1774923958644}
+[06:11:30.590] Browser ERROR   {"context":"core/expirer","level":50,"msg":"Restore will override. expirer","time":1774923958661}
+[06:11:30.590] Browser ERROR   {"context":"core/expirer","level":50,"time":1774923958661}
+[06:11:30.590] Browser ERROR   {"context":"core/pairing/pairing","level":50,"msg":"Restore will override. pairing","time":1774923958700}
+[06:11:30.590] Browser ERROR   {"context":"core/pairing/pairing","level":50,"time":1774923958700}
+[06:11:30.590] Browser WARN    requiredNamespaces are deprecated and are automatically assigned to optionalNamespaces
+[06:11:30.590] Browser WARN    requiredNamespaces are deprecated and are automatically assigned to optionalNamespaces
+[06:11:44.308] Browser ERROR   {"level":50,"msg":"No matching key. proposal: 1774923959035804","time":1774923972431}
+[06:11:44.308] Browser ERROR   {"level":50,"msg":"onRelayMessage() -> failed to process an inbound message: AMeOSNrZNv+2CP3i7eQT+mTz+9j3pfKT9IZqAOo24ktymt/Gbz//CeZMpMSKIqhpYrFmNiY6tk8k5p52rpv9uLYDfleRRoqy41pXA1uJKWu5LavQdhbdzmzClAnxAQu+JBGhmCRYPfbWo+Td8Z+Fuw869tEc3eMzJ+pA7HuABf/bf5W3WwN65LG5JcBP2adqsc4r92ksE9eqfRrafCqxkEniEfeD4IiU2AcWrLCrSN8Isti3Tet6/obVsv84/qPREdk=","time":1774923972436}
+[06:11:44.308] Browser ERROR   {"level":50,"time":1774923972437}
+[06:11:44.466] Browser ERROR   {"level":50,"msg":"Pending session not found for topic 39b7feeaf6d87c93bd9d1de3df6a138fd10cf435eb6e2116a7d06cca17f12d94","time":1774923972582}
+[06:11:44.466] Browser ERROR   {"level":50,"msg":"No matching key. session: 39b7feeaf6d87c93bd9d1de3df6a138fd10cf435eb6e2116a7d06cca17f12d94","time":1774923972588}
+[06:11:44.466] Browser ERROR   {"level":50,"time":1774923972590}
+[06:11:44.466] Browser ERROR   unhandledRejection: Error: No matching key. session topic doesn't exist: 39b7feeaf6d87c93bd9d1de3df6a138fd10cf435eb6e2116a7d06cca17f12d94
+[06:11:44.568] Browser ERROR   unhandledRejection: Error: No matching key. session topic doesn't exist: 39b7feeaf6d87c93bd9d1de3df6a138fd10cf435eb6e2116a7d06cca17f12d94
+[06:11:44.753] Browser LOG     idpUrl: https://idp.newtonproject.org
+[06:11:44.753] Browser ERROR   unhandledRejection: Error: No matching key. session topic doesn't exist: 39b7feeaf6d87c93bd9d1de3df6a138fd10cf435eb6e2116a7d06cca17f12d94
+[06:12:19.682] Browser ERROR   {"level":50,"msg":"No matching key. session: 39b7feeaf6d87c93bd9d1de3df6a138fd10cf435eb6e2116a7d06cca17f12d94","time":1774924007707}
+[06:12:19.682] Browser ERROR   {"level":50,"time":1774924007710}
+[06:12:19.682] Browser ERROR   unhandledRejection: Error: No matching key. session topic doesn't exist: 39b7feeaf6d87c93bd9d1de3df6a138fd10cf435eb6e2116a7d06cca17f12d94
+[06:12:19.682] Browser ERROR   {"level":50,"msg":"No matching key. session: 39b7feeaf6d87c93bd9d1de3df6a138fd10cf435eb6e2116a7d06cca17f12d94","time":1774924007806}
+[06:12:19.682] Browser ERROR   {"level":50,"time":1774924007807}
+[06:12:19.682] Browser ERROR   unhandledRejection: Error: No matching key. session topic doesn't exist: 39b7feeaf6d87c93bd9d1de3df6a138fd10cf435eb6e2116a7d06cca17f12d94
+[06:12:19.866] Browser ERROR   {"level":50,"msg":"No matching key. session: 39b7feeaf6d87c93bd9d1de3df6a138fd10cf435eb6e2116a7d06cca17f12d94","time":1774924007986}
+[06:12:19.866] Browser ERROR   {"level":50,"time":1774924007988}
+[06:12:19.866] Browser ERROR   unhandledRejection: Error: No matching key. session topic doesn't exist: 39b7feeaf6d87c93bd9d1de3df6a138fd10cf435eb6e2116a7d06cca17f12d94
+[06:12:19.866] Browser ERROR   unhandledRejection: Error: No matching key. session topic doesn't exist: 39b7feeaf6d87c93bd9d1de3df6a138fd10cf435eb6e2116a7d06cca17f12d94
+[06:12:20.073] Browser ERROR   unhandledRejection: Error: No matching key. session topic doesn't exist: 39b7feeaf6d87c93bd9d1de3df6a138fd10cf435eb6e2116a7d06cca17f12d94
+[06:12:20.073] Browser ERROR   unhandledRejection: Error: No matching key. session topic doesn't exist: 39b7feeaf6d87c93bd9d1de3df6a138fd10cf435eb6e2116a7d06cca17f12d94
+[06:12:20.243] Browser ERROR   {"level":50,"msg":"onRelayMessage() -> failed to process an inbound message: ABkW+TIPj/TFCZ+N5NpeGO2NUwRNbpHc0mBaoY4mLGtBzGhDhwxoQwv3xUolMFyp29VbRNHRL6M6BJB9wU6ipgVDxpR9In3M5PAKr60kC4NgEw==","time":1774924008373}
+[06:12:20.243] Browser ERROR   {"level":50,"time":1774924008373}
+[06:12:21.425] Browser ERROR   {"level":50,"msg":"No matching key. session: 39b7feeaf6d87c93bd9d1de3df6a138fd10cf435eb6e2116a7d06cca17f12d94","time":1774924009544}
+[06:12:21.425] Browser ERROR   {"level":50,"time":1774924009547}
+[06:12:21.425] Browser ERROR   unhandledRejection: Error: No matching key. session topic doesn't exist: 39b7feeaf6d87c93bd9d1de3df6a138fd10cf435eb6e2116a7d06cca17f12d94
+[06:12:21.690] Browser ERROR   unhandledRejection: Error: No matching key. session topic doesn't exist: 39b7feeaf6d87c93bd9d1de3df6a138fd10cf435eb6e2116a7d06cca17f12d94
+[06:12:33.355] Browser ERROR   {"level":50,"msg":"onRelayMessage() -> failed to process an inbound message: AAAEUgQES88V3wY6qJrgQh9m4smHSOu7RXLlxvxzWdMyP8fXikzX6DtWDk1Yf8OCmc4um//J1KfP+Wn9q58OpeWAjUfUwoVMW/8f6kKIyEvU6ahxcp/Iw71Kg/pjcg7oy99uI+kTy+lMJlz+PK4Y0uOn7mz3qH6VXfFCeRNcEg6P+TpcXeSaFYe5EQ2CcznffIA=","time":1774924021485}
+[06:12:33.355] Browser ERROR   {"level":50,"time":1774924021486}
+[06:32:35.732] Server  LOG     ✓ Compiled in 41ms
+[06:32:50.922] Server  LOG     ✓ Compiled in 16ms

@@ -18,7 +18,7 @@ contract SetPolicyScript is Script {
         bytes32 policyId = casino.setPolicy(
             INewtonPolicy.PolicyConfig({
                 policyParams: bytes("{}"),
-                expireAfter: uint32(1 days)
+                expireAfter: uint32(365 days)
             })
         );
 
